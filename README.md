@@ -15,8 +15,12 @@ broken hash failing while the modern hashes keep the files apart.
 
 ## When to Use It
 
-- **Protecting integrity, signatures, commitments, or content addresses today → use SHA-256
-  or SHA-3.** They have no known practical collisions and roughly 2¹²⁸ collision security.
+- **Use SHA-256 or SHA3-256 when you need collision resistance.** For a file integrity check,
+  compare the computed digest with an expected digest obtained from a trusted source, such as a
+  signed release manifest. [RFC 9530 §§6.1–6.3](https://www.rfc-editor.org/rfc/rfc9530.html#section-6.1)
+  explains the corresponding trust boundary for HTTP digest fields.
+- **Distinguish collisions from second preimages.** The SHAttered paper demonstrates a prepared pair
+  with the same SHA-1 digest. Matching an independently fixed file is a separate second-preimage problem.
 - **Adversarial deduplication or version control identity → SHA-256/SHA-3.** This is exactly
   why Git is migrating object IDs off SHA-1.
 - **Legacy, non-security checksums → MD5 or CRC are acceptable only as error detection,**
@@ -72,7 +76,7 @@ attack (which forges `H(secret || m || pad || ext)` without the secret); nothing
 - Git is migrating its object identifiers from SHA-1 to SHA-256 specifically because adversarial SHA-1 collisions are now practical.
 - X.509 certificates and Certificate Transparency logs use SHA-256; CAs and browsers deprecated MD5- and SHA-1-based certificate signatures.
 - Content addressing and deduplication systems use SHA-256 to give files stable, collision-resistant identities.
-- Software-distribution integrity (release checksums, package managers, signed updates) relies on SHA-256/SHA-3 digests.
+- Software distribution can verify SHA-256 or SHA3-256 digests against authenticated release metadata.
 - Code signing and TLS handshakes moved off MD5/SHA-1 to SHA-256-family hashes as the broken functions fell.
 
 ## How to Run Locally

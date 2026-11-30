@@ -231,7 +231,7 @@ function buildIntro(): HTMLElement {
       el('p', {
         class: 'cl-hero-why-text',
         text:
-          'A digest is meant to prove a file is unaltered. Once a hash collides, an attacker can swap a benign file for a malicious one with the same checksum — forging certificates, signatures, or downloads. MD5 and SHA-1 fell here; SHA-256 / SHA-3 hold.'
+          'To check file integrity, compare a SHA-256 or SHA3-256 digest with an expected digest obtained from a trusted source, such as a signed release manifest. A collision shows that two different files share a digest. Finding a match for an independently fixed file is the separate second-preimage problem.'
       })
     ])
   ]);
