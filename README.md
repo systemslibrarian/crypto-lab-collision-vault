@@ -68,7 +68,8 @@ attack (which forges `H(secret || m || pad || ext)` without the secret); nothing
 - Using MD5 or SHA-1 for any adversarial integrity purpose: practical chosen-prefix collisions let an attacker craft two different files with the same digest, which is how a rogue CA certificate (2008) and the Flame malware (2012) were signed.
 - Relying on a hash's collision strength for password storage: collision resistance is the wrong property, and a fast hash only speeds up brute force — use a password KDF instead.
 - Length-extension on Merkle–Damgård hashes (MD5, SHA-1, SHA-256): building a MAC as `H(secret || message)` is forgeable; use HMAC.
-- Confusing collision resistance with preimage resistance: MD5/SHA-1 collisions are practical while preimages are not, so "still fine for X" reasoning about broken hashes is error-prone.
+- Confusing collision resistance with preimage resistance: practical collisions in MD5 and SHA-1 do not imply a practical way to invert a digest of the full padded hash. Do not use either hash where collision resistance is required.
+- **Reduced MD5 is a different target.** [Tim Cotten, ePrint 2026/3229](https://opencryptology.org/2026/3229) (preprint revised 9 December 2026) reports a preimage result for the 31-step MD5 compression function with a fixed chaining value. It does not show inversion of a properly padded 31-step hash or of full 64-step MD5.
 - Truncating a strong digest too aggressively drops collision security below the birthday bound and can reopen collision risk.
 
 ## Real-World Usage

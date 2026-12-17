@@ -251,7 +251,11 @@ function buildNonGoals(): HTMLElement {
   }
   return el('section', { class: 'panel nongoals-panel', 'aria-label': 'What this lab is not' }, [
     el('h2', { text: 'What this lab is not' }),
-    ul
+    ul,
+    el('p', {}, [
+      el('a', { href: 'https://opencryptology.org/2026/3229', text: 'Tim Cotten, ePrint 2026/3229' }),
+      document.createTextNode(' (preprint revised 9 December 2026) reports a preimage result for the 31-step MD5 compression function at a fixed chaining value. That does not invert a properly padded 31-step hash or full 64-step MD5.')
+    ])
   ]);
 }
 
