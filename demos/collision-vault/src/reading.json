@@ -1,0 +1,18 @@
+[
+  {
+    "label": "SHA function specifications",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining SHA-1 and SHA-256 function reference."
+  },
+  {
+    "label": "SHA-3 specification",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining SHA3-256 function reference."
+  }
+]

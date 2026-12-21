@@ -166,3 +166,14 @@ Before the subset was chosen, the implementation was run once against every reco
 **One convention the specification leaves open.** It does not say how the chaining value and message block become state words. Both submitted implementations load them directly as big-endian 32-bit words with no reduction modulo `p`, and the analysis states its result for that rule. The official known-answer tests confirm it. Reading the final feedback reduction as modulo 2^32, or leaving it unreduced, reproduces none of the 33 bundled short records.
 
 **What this is not.** It is not a break of any deployed hash, it does not bear on SHA-256, SHA-3 or SM3, and it is not a statement about the other NGCC candidates. The panel verifies a published pair and re-runs a published 175,493-step search; it does not find new collisions.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **SHA function specifications.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-1 and SHA-256 function reference.
+- **SHA-3 specification.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The defining SHA3-256 function reference.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `demos/collision-vault/src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](demos/collision-vault/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
