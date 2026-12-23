@@ -91,13 +91,6 @@ npm run dev
 
 No environment variables are required. Everything runs client-side with no backend.
 
-## Related Demos
-- [crypto-lab-hash-zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) — SHA-256, SHA3-256, and BLAKE3 with the Merkle–Damgård construction, the families compared here.
-- [crypto-lab-babel-hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) — hands-on tour of SHA-256, SHA3-256, BLAKE3, and HMAC.
-- [crypto-lab-merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — SHA-256 Merkle trees and inclusion proofs, a hash application that needs collision resistance.
-- [crypto-lab-world-hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) — national hash standards (SM3, Streebog, Kupyna) alongside SHA-256.
-- [crypto-lab-mac-race](https://systemslibrarian.github.io/crypto-lab-mac-race/) — HMAC, CMAC, Poly1305, and GHASH, the keyed-hash counterpart to plain hashing.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -171,9 +164,29 @@ Before the subset was chosen, the implementation was run once against every reco
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Iterated hash design.** Ivan Bjerre Damgård. A Design Principle for Hash Functions. Advances in Cryptology — CRYPTO '89 Proceedings, Lecture Notes in Computer Science, Springer, 1990, pp. 416–427. [doi:10.1007/0-387-34805-0_39](https://doi.org/10.1007/0-387-34805-0_39). Builds a hash function for messages of any length by applying a fixed-size compression function block by block, the chaining structure of MD5, SHA-1 and SHA-256 whose values panel 5 traces until the two files' states meet.
+- **MD5 specification.** Ronald L. Rivest. The MD5 Message-Digest Algorithm. RFC 1321, RFC Editor, 1992. [doi:10.17487/rfc1321](https://doi.org/10.17487/rfc1321). Defines MD5, which takes a message of any length and outputs a 128-bit digest; the two MD5 pairs in this lab share one such digest.
+- **MD5 collision attack.** Xiaoyun Wang, Hongbo Yu. How to Break MD5 and Other Hash Functions. Advances in Cryptology – EUROCRYPT 2005, Lecture Notes in Computer Science, Springer, 2005, pp. 19–35. [doi:10.1007/11426639_2](https://doi.org/10.1007/11426639_2). Publishes the attack behind the first practical MD5 collisions, announced in 2004; the lab cites it as the source of its 128-byte MD5 identical-prefix pair.
+- **MD5 chosen-prefix collisions.** Marc Stevens, Arjen K. Lenstra, Benne de Weger. Chosen-Prefix Collisions for MD5 and Colliding X.509 Certificates for Different Identities. Advances in Cryptology – EUROCRYPT 2007, Lecture Notes in Computer Science, vol. 4515, Springer, 2007, pp. 1–22. [doi:10.1007/978-3-540-72540-4_1](https://doi.org/10.1007/978-3-540-72540-4_1). Collides MD5 messages whose different prefixes were chosen in advance and uses this for two X.509 certificates with different identities; it is the attack class of the lab's MD5 chosen-prefix pair, the stronger kind that panel 4 contrasts with identical-prefix.
 - **SHA function specifications.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-1 and SHA-256 function reference.
+- **First SHA-1 collision (SHAttered).** Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini, Yarik Markov. The First Collision for Full SHA-1. Advances in Cryptology – CRYPTO 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 570–596. [doi:10.1007/978-3-319-63688-7_19](https://doi.org/10.1007/978-3-319-63688-7_19). Reports the first collision for the full SHA-1, two different PDF files with one SHA-1 digest: the pair that the SHAttered selection in this lab hashes live.
 - **SHA-3 specification.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The defining SHA3-256 function reference.
+- **Reduced-round SHA-256 collisions.** Zhuolong Zhang, Muzhou Li, Lei Gao, Meiqin Wang. Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search. Advances in Cryptology – EUROCRYPT 2026, Lecture Notes in Computer Science, Springer, 2026, pp. 91–120. [doi:10.1007/978-3-032-25333-0_4](https://doi.org/10.1007/978-3-032-25333-0_4). Collision attacks on SHA-256 cut down to at most 37 of its 64 steps, the EUROCRYPT 2026 work cited in the reduced-round SHA-2 section; they are why that section keeps reduced-step results apart from the full-round hash comparisons.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `demos/collision-vault/src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](demos/collision-vault/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+- [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/)
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
+- [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/)
+- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
+
+<!-- END GENERATED RELATED DEMOS -->

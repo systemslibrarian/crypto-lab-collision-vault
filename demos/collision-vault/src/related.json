@@ -1,0 +1,7 @@
+[
+  { "id": "hash-zoo", "title": "Hash Zoo" },
+  { "id": "babel-hash", "title": "Babel Hash" },
+  { "id": "merkle-vault", "title": "Merkle Vault" },
+  { "id": "world-hashes", "title": "World Hashes" },
+  { "id": "mac-race", "title": "MAC Race" }
+]

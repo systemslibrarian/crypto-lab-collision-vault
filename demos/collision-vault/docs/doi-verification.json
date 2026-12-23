@@ -42,6 +42,106 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
       "note": null
+    },
+    {
+      "catalogId": "CL14681",
+      "doi": "10.1007/0-387-34805-0_39",
+      "title": "A Design Principle for Hash Functions",
+      "authors": [
+        "Ivan Bjerre Damgård"
+      ],
+      "year": 1990,
+      "venue": "Advances in Cryptology — CRYPTO '89 Proceedings",
+      "publisher": "Springer Nature",
+      "pages": "416–427",
+      "citation": "Ivan Bjerre Damgård. A Design Principle for Hash Functions. Advances in Cryptology — CRYPTO '89 Proceedings, Lecture Notes in Computer Science, Springer, 1990, pp. 416–427.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/0-387-34805-0_39",
+      "note": "OpenAlex gives 2007 as the publication year of the online edition of this chapter; the CRYPTO '89 proceedings volume (ISBN 0-387-34805-0) appeared in 1990, the year OpenAlex gives for the neighbouring chapter 10.1007/0-387-34805-0_40 in the same volume."
+    },
+    {
+      "catalogId": "CL31559",
+      "doi": "10.17487/rfc1321",
+      "title": "The MD5 Message-Digest Algorithm",
+      "authors": [
+        "Ronald L. Rivest"
+      ],
+      "year": 1992,
+      "venue": "RFC series (RFC Editor)",
+      "citation": "Ronald L. Rivest. The MD5 Message-Digest Algorithm. RFC 1321, RFC Editor, 1992.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/rfc1321"
+    },
+    {
+      "catalogId": "CL10149",
+      "doi": "10.1007/11426639_2",
+      "title": "How to Break MD5 and Other Hash Functions",
+      "authors": [
+        "Xiaoyun Wang",
+        "Hongbo Yu"
+      ],
+      "year": 2005,
+      "venue": "Advances in Cryptology – EUROCRYPT 2005",
+      "publisher": "Springer Science+Business Media",
+      "pages": "19–35",
+      "citation": "Xiaoyun Wang, Hongbo Yu. How to Break MD5 and Other Hash Functions. Advances in Cryptology – EUROCRYPT 2005, Lecture Notes in Computer Science, Springer, 2005, pp. 19–35.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11426639_2"
+    },
+    {
+      "catalogId": "CL19920",
+      "doi": "10.1007/978-3-540-72540-4_1",
+      "title": "Chosen-Prefix Collisions for MD5 and Colliding X.509 Certificates for Different Identities",
+      "authors": [
+        "Marc Stevens",
+        "Arjen K. Lenstra",
+        "Benne de Weger"
+      ],
+      "year": 2007,
+      "venue": "Advances in Cryptology – EUROCRYPT 2007",
+      "publisher": "Springer Science+Business Media",
+      "pages": "1–22",
+      "citation": "Marc Stevens, Arjen K. Lenstra, Benne de Weger. Chosen-Prefix Collisions for MD5 and Colliding X.509 Certificates for Different Identities. Advances in Cryptology – EUROCRYPT 2007, Lecture Notes in Computer Science, vol. 4515, Springer, 2007, pp. 1–22.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-72540-4_1"
+    },
+    {
+      "catalogId": "CL228",
+      "doi": "10.1007/978-3-319-63688-7_19",
+      "title": "The First Collision for Full SHA-1",
+      "authors": [
+        "Marc Stevens",
+        "Elie Bursztein",
+        "Pierre Karpman",
+        "Ange Albertini",
+        "Yarik Markov"
+      ],
+      "year": 2017,
+      "venue": "Advances in Cryptology – CRYPTO 2017",
+      "publisher": "Springer Science+Business Media",
+      "pages": "570–596",
+      "citation": "Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini, Yarik Markov. The First Collision for Full SHA-1. Advances in Cryptology – CRYPTO 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 570–596.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-63688-7_19",
+      "note": "The catalog row (CL228) records the ePrint version 2017/190 without a DOI; this is the DOI of the published CRYPTO 2017 version, with the same title, year and authors."
+    },
+    {
+      "catalogId": "CL5806",
+      "doi": "10.1007/978-3-032-25333-0_4",
+      "title": "Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search",
+      "authors": [
+        "Zhuolong Zhang",
+        "Muzhou Li",
+        "Lei Gao",
+        "Meiqin Wang"
+      ],
+      "year": 2026,
+      "venue": "Advances in Cryptology – EUROCRYPT 2026",
+      "publisher": "Springer Science+Business Media",
+      "pages": "91–120",
+      "citation": "Zhuolong Zhang, Muzhou Li, Lei Gao, Meiqin Wang. Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search. Advances in Cryptology – EUROCRYPT 2026, Lecture Notes in Computer Science, Springer, 2026, pp. 91–120.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-25333-0_4"
     }
   ]
 }
