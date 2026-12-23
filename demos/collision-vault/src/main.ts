@@ -30,10 +30,27 @@ let selectedId = PAIRS[0].id;
 let renderToken = 0; // guards against out-of-order async renders
 let vectorsPassed = false; // set once the hash self-test succeeds
 
+// The exhibit strip: one link per exhibit, numbered as the panels are. Panels
+// 2 to 9 belong to the selected pair and appear once its proof has rendered.
+const EXHIBITS: Array<[string, string]> = [
+  ['exhibit-1', 'Choose a collision pair'],
+  ['exhibit-2', 'Two genuinely different files'],
+  ['exhibit-3', 'Broken hash'],
+  ['exhibit-4', 'Identical-prefix vs chosen-prefix'],
+  ['exhibit-5', 'Inside the hash'],
+  ['exhibit-6', 'Modern hashes resist'],
+  ['exhibit-7', 'Verification ledger'],
+  ['exhibit-8', 'Flip one bit'],
+  ['exhibit-9', 'Mint your own colliding pair'],
+  ['neulaser-2026', 'Neulaser'],
+  ['reduced-sha2', 'Reduced-round SHA-2 research']
+];
+
 // ── static scaffold ────────────────────────────────────────────────────────
 app.append(buildIntro());
+app.append(buildExhibitStrip());
 
-const selectorHost = el('div', { class: 'selector-host' });
+const selectorHost = el('div', { class: 'selector-host', id: 'exhibit-1' });
 app.append(selectorHost);
 app.append(
   el('p', { class: 'note also-here' }, [
@@ -60,7 +77,6 @@ const neulaser = el('section', {
 mountNeulaser(neulaser);
 app.append(neulaser);
 
-app.append(buildNonGoals());
 const research = document.createElement('div');
 research.innerHTML = `<section class="research-context" id="reduced-sha2" aria-labelledby="sha2-research-heading" style="padding:1.25rem;margin-top:1.5rem;line-height:1.7">
 <h2 id="sha2-research-heading">Reduced-round SHA-2 research</h2>
@@ -71,6 +87,9 @@ research.innerHTML = `<section class="research-context" id="reduced-sha2" aria-l
 </section>`;
 app.append(research.firstElementChild!);
 mountSha256Pair(document.getElementById('sha2-pair-verifier')!);
+// The scope note closes the exhibits, at the end of <main>.
+app.append(buildNonGoals());
+markCurrentExhibitOnScroll();
 
 function mountSelector(): void {
   selectorHost.replaceChildren(
@@ -183,15 +202,21 @@ function renderNormal(proof: PairProof): void {
   const broken = entry.brokenHash;
   results.replaceChildren(
     renderProofToolbar(proof),
-    fileEvidencePanel(proof),
-    renderDigestPanel(entry, brokenDigest, resB[broken] ?? ''),
-    renderExplainer(proof),
-    renderStateTrace(proof),
-    renderResistancePanel(resA, resB),
-    renderLedger(proof, vectorsPassed),
-    renderTamper(proof, client, vectorsPassed),
-    renderExtend(proof, client)
+    exhibit(2, fileEvidencePanel(proof)),
+    exhibit(3, renderDigestPanel(entry, brokenDigest, resB[broken] ?? '')),
+    exhibit(4, renderExplainer(proof)),
+    exhibit(5, renderStateTrace(proof)),
+    exhibit(6, renderResistancePanel(resA, resB)),
+    exhibit(7, renderLedger(proof, vectorsPassed)),
+    exhibit(8, renderTamper(proof, client, vectorsPassed)),
+    exhibit(9, renderExtend(proof, client))
   );
+}
+
+/** Give a numbered panel the anchor its exhibit-strip link points at. */
+function exhibit<T extends HTMLElement>(n: number, panel: T): T {
+  panel.id = `exhibit-${n}`;
+  return panel;
 }
 
 function renderProofToolbar(proof: PairProof): HTMLElement {
@@ -236,6 +261,53 @@ function buildIntro(): HTMLElement {
     ])
   ]);
   return header;
+}
+
+function buildExhibitStrip(): HTMLElement {
+  const list = el('ol', { role: 'list' });
+  EXHIBITS.forEach(([target, title], index) => {
+    list.append(
+      el('li', {}, [
+        el('a', { class: 'exhibit-strip-item', href: `#${target}` }, [
+          el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(index + 1).padStart(2, '0') }),
+          ` ${title}`
+        ])
+      ])
+    );
+  });
+  return el('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits' }, [list]);
+}
+
+// Underline the strip cell of the exhibit being read. Targets are looked up on
+// every pass because the pair panels are re-rendered when the pair changes.
+function markCurrentExhibitOnScroll(): void {
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item')];
+  let frame = 0;
+  const mark = (): void => {
+    frame = 0;
+    // An exhibit is current once its top has passed just under the sticky top bar.
+    const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 32;
+    let current = -1;
+    let currentBottom = 0;
+    EXHIBITS.forEach(([target], index) => {
+      const box = document.getElementById(target)?.getBoundingClientRect();
+      if (box && box.height > 0 && box.top <= line) {
+        current = index;
+        currentBottom = box.bottom;
+      }
+    });
+    // Past the end of the exhibits (the scope note, Further reading and below), no cell is current.
+    if (current === EXHIBITS.length - 1 && currentBottom < line) current = -1;
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(mark);
+  }, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
 }
 
 function buildNonGoals(): HTMLElement {
