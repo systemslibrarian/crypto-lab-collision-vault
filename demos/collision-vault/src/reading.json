@@ -5,7 +5,7 @@
     "doi": "10.1007/0-387-34805-0_39",
     "catalogId": "CL14681",
     "checkedUtc": "2026-12-23",
-    "note": "Builds a hash function for messages of any length by applying a fixed-size compression function block by block, the chaining structure of MD5, SHA-1 and SHA-256 whose values panel 5 traces until the two files' states meet."
+    "note": "Builds a hash function for messages of any length by applying a fixed-size compression function block by block, the chaining structure that MD5, SHA-1 and SHA-256 share and whose values panel 5 traces for the MD5 and SHA-1 pairs until the two files' states meet."
   },
   {
     "label": "MD5 specification",
@@ -13,7 +13,7 @@
     "doi": "10.17487/rfc1321",
     "catalogId": "CL31559",
     "checkedUtc": "2026-12-23",
-    "note": "Defines MD5, which takes a message of any length and outputs a 128-bit digest; the two MD5 pairs in this lab share one such digest."
+    "note": "Defines MD5, which takes a message of any length and outputs a 128-bit digest; in each of the lab's two MD5 pairs, the two files share one such digest."
   },
   {
     "label": "MD5 collision attack",
@@ -61,6 +61,6 @@
     "doi": "10.1007/978-3-032-25333-0_4",
     "catalogId": "CL5806",
     "checkedUtc": "2026-12-23",
-    "note": "Collision attacks on SHA-256 cut down to at most 37 of its 64 steps, the EUROCRYPT 2026 work cited in the reduced-round SHA-2 section; they are why that section keeps reduced-step results apart from the full-round hash comparisons."
+    "note": "Gives collision attacks on SHA-256 reduced to at most 37 of its 64 steps, not on the full hash; it is the EUROCRYPT 2026 work that the reduced-round SHA-2 section links as ePrint 2026/232."
   }
 ]
